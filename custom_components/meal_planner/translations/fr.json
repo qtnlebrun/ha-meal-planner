@@ -1,0 +1,70 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Meal-planner",
+        "description": "Adresse de Meal-planner et compte d'un membre de la famille. Un compte dédié à Home Assistant est conseillé.",
+        "data": {
+          "url": "Adresse (ex. https://repas.mondomaine.fr ou http://192.168.1.10:8000)",
+          "username": "Nom d'utilisateur",
+          "password": "Mot de passe",
+          "verify_ssl": "Vérifier le certificat HTTPS"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reconnexion à Meal-planner",
+        "description": "Meal-planner a refusé la connexion. Saisissez à nouveau le mot de passe.",
+        "data": {
+          "username": "Nom d'utilisateur",
+          "password": "Mot de passe"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Impossible de joindre Meal-planner à cette adresse.",
+      "invalid_auth": "Identifiants refusés, ou compte sans famille (compte administrateur).",
+      "rate_limited": "Trop de tentatives : Meal-planner bloque les connexions 15 minutes.",
+      "invalid_url": "Adresse invalide."
+    },
+    "abort": {
+      "already_configured": "Cette famille est déjà configurée.",
+      "reauth_successful": "Reconnexion réussie."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Heures des repas",
+        "description": "Heures utilisées par le calendrier Repas.",
+        "data": {
+          "lunch_time": "Midi",
+          "dinner_time": "Soir"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "menu_du_jour": {
+        "name": "Menu du jour"
+      },
+      "menu_de_demain": {
+        "name": "Menu de demain"
+      },
+      "midi": {
+        "name": "Midi"
+      },
+      "soir": {
+        "name": "Soir"
+      },
+      "semaine": {
+        "name": "Semaine"
+      }
+    },
+    "calendar": {
+      "repas": {
+        "name": "Repas"
+      }
+    }
+  }
+}

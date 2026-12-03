@@ -1,0 +1,70 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Meal-planner",
+        "description": "Meal-planner address and a family member account. A dedicated Home Assistant account is recommended.",
+        "data": {
+          "url": "Address (e.g. https://meals.example.com or http://192.168.1.10:8000)",
+          "username": "Username",
+          "password": "Password",
+          "verify_ssl": "Verify HTTPS certificate"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reconnect to Meal-planner",
+        "description": "Meal-planner rejected the login. Enter the password again.",
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot reach Meal-planner at this address.",
+      "invalid_auth": "Invalid credentials, or account without a family (admin account).",
+      "rate_limited": "Too many attempts: Meal-planner blocks logins for 15 minutes.",
+      "invalid_url": "Invalid address."
+    },
+    "abort": {
+      "already_configured": "This family is already configured.",
+      "reauth_successful": "Reauthentication successful."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Meal times",
+        "description": "Times used by the Meals calendar.",
+        "data": {
+          "lunch_time": "Lunch",
+          "dinner_time": "Dinner"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "menu_du_jour": {
+        "name": "Today's menu"
+      },
+      "menu_de_demain": {
+        "name": "Tomorrow's menu"
+      },
+      "midi": {
+        "name": "Lunch"
+      },
+      "soir": {
+        "name": "Dinner"
+      },
+      "semaine": {
+        "name": "Week"
+      }
+    },
+    "calendar": {
+      "repas": {
+        "name": "Meals"
+      }
+    }
+  }
+}
