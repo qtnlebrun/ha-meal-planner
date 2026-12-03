@@ -18,6 +18,16 @@
           "username": "Username",
           "password": "Password"
         }
+      },
+      "reconfigure": {
+        "title": "Reconfigure Meal-planner",
+        "description": "New address or credentials. The password is required again.",
+        "data": {
+          "url": "Address (e.g. https://meals.example.com or http://192.168.1.10:8000)",
+          "username": "Username",
+          "password": "Password",
+          "verify_ssl": "Verify HTTPS certificate"
+        }
       }
     },
     "error": {
@@ -28,7 +38,9 @@
     },
     "abort": {
       "already_configured": "This family is already configured.",
-      "reauth_successful": "Reauthentication successful."
+      "reauth_successful": "Reauthentication successful.",
+      "reconfigure_successful": "Reconfiguration successful.",
+      "wrong_family": "This account belongs to another family: add a new integration instead."
     }
   },
   "options": {

@@ -18,6 +18,16 @@
           "username": "Nom d'utilisateur",
           "password": "Mot de passe"
         }
+      },
+      "reconfigure": {
+        "title": "Modifier Meal-planner",
+        "description": "Nouvelle adresse ou nouveaux identifiants. Le mot de passe est redemandé.",
+        "data": {
+          "url": "Adresse (ex. https://repas.mondomaine.fr ou http://192.168.1.10:8000)",
+          "username": "Nom d'utilisateur",
+          "password": "Mot de passe",
+          "verify_ssl": "Vérifier le certificat HTTPS"
+        }
       }
     },
     "error": {
@@ -28,7 +38,9 @@
     },
     "abort": {
       "already_configured": "Cette famille est déjà configurée.",
-      "reauth_successful": "Reconnexion réussie."
+      "reauth_successful": "Reconnexion réussie.",
+      "reconfigure_successful": "Configuration mise à jour.",
+      "wrong_family": "Ce compte appartient à une autre famille : ajoutez plutôt une nouvelle intégration."
     }
   },
   "options": {

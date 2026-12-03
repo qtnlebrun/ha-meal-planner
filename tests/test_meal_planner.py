@@ -132,3 +132,21 @@ async def test_entities(hass: HomeAssistant, aioclient_mock: AiohttpClientMocker
     assert midi.state == "Lasagnes"
     cal = state("repas")
     assert cal.attributes["message"] == "Midi : Lasagnes"
+
+
+async def test_reconfigure_changes_address(hass: HomeAssistant, aioclient_mock: AiohttpClientMocker):
+    new_url = "https://repas.example.fr"
+    aioclient_mock.post(f"{new_url}/api/auth/login", json=ME)
+    aioclient_mock.get(f"{new_url}/api/plans/2026-12-03", status=404, json={})
+    entry = MockConfigEntry(domain=DOMAIN, unique_id="meals.local:1", title="Meal-planner · Famille Test",
+                            data={CONF_URL: URL, CONF_USERNAME: "maison", CONF_PASSWORD: "secret", CONF_VERIFY_SSL: True})
+    entry.add_to_hass(hass)
+    result = await entry.start_reconfigure_flow(hass)
+    assert result["type"] is FlowResultType.FORM
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_URL: new_url + "/", CONF_USERNAME: "maison", CONF_PASSWORD: "secret",
+                            CONF_VERIFY_SSL: True})
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "reconfigure_successful"
+    assert entry.data[CONF_URL] == new_url
+    assert entry.unique_id == "repas.example.fr:1"

@@ -32,6 +32,9 @@ changé, Home Assistant demande de le saisir à nouveau.
 
 Un compte administrateur ne convient pas : il n'appartient à aucune famille et ne voit pas les menus.
 
+**Changer d'adresse plus tard** (Meal-planner déplacé sur un NAS, nouveau nom de domaine…) : Paramètres ›
+Appareils et services › Meal-planner › menu ⋮ › **Reconfigurer**. Les entités et leurs identifiants sont conservés.
+
 **Options** (bouton « Configurer ») : heures du midi et du soir utilisées par le calendrier
 (12:00 et 19:30 par défaut).
 

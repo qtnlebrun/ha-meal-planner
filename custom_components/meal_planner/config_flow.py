@@ -74,6 +74,24 @@ class MealPlannerConfigFlow(ConfigFlow, domain=DOMAIN):
             step_id="user", data_schema=self.add_suggested_values_to_schema(USER_SCHEMA, user_input), errors=errors
         )
 
+    async def async_step_reconfigure(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        """Changer l'adresse (ou les identifiants) d'une famille déjà configurée."""
+        entry = self._get_reconfigure_entry()
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            errors, me = await self._try_login(dict(user_input))
+            if me is not None:
+                url = _normalize_url(user_input[CONF_URL])
+                if entry.unique_id and entry.unique_id.rsplit(":", 1)[-1] != str(me["group"]["id"]):
+                    return self.async_abort(reason="wrong_family")
+                return self.async_update_reload_and_abort(
+                    entry, unique_id=f"{URL(url).host}:{me['group']['id']}", data_updates={**user_input, CONF_URL: url}
+                )
+        suggested = user_input or {k: v for k, v in entry.data.items() if k != CONF_PASSWORD}
+        return self.async_show_form(
+            step_id="reconfigure", data_schema=self.add_suggested_values_to_schema(USER_SCHEMA, suggested), errors=errors
+        )
+
     async def async_step_reauth(self, entry_data: Mapping[str, Any]) -> ConfigFlowResult:
         return await self.async_step_reauth_confirm()
 
