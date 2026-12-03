@@ -5,10 +5,13 @@
         "title": "Meal-planner",
         "description": "Adresse de Meal-planner et compte d'un membre de la famille. Un compte dédié à Home Assistant est conseillé.",
         "data": {
-          "url": "Adresse (ex. https://repas.mondomaine.fr ou http://192.168.1.10:8000)",
+          "url": "Adresse de Meal-planner",
           "username": "Nom d'utilisateur",
           "password": "Mot de passe",
           "verify_ssl": "Vérifier le certificat HTTPS"
+        },
+        "data_description": {
+          "url": "Exemple : {url_example}"
         }
       },
       "reauth_confirm": {
@@ -23,10 +26,13 @@
         "title": "Modifier Meal-planner",
         "description": "Nouvelle adresse ou nouveaux identifiants. Le mot de passe est redemandé.",
         "data": {
-          "url": "Adresse (ex. https://repas.mondomaine.fr ou http://192.168.1.10:8000)",
+          "url": "Adresse de Meal-planner",
           "username": "Nom d'utilisateur",
           "password": "Mot de passe",
           "verify_ssl": "Vérifier le certificat HTTPS"
+        },
+        "data_description": {
+          "url": "Exemple : {url_example}"
         }
       }
     },

@@ -17,6 +17,8 @@ from . import create_client
 from .api import MealPlannerAuthError, MealPlannerError, MealPlannerRateLimited
 from .const import CONF_DINNER_TIME, CONF_LUNCH_TIME, DEFAULT_DINNER_TIME, DEFAULT_LUNCH_TIME, DOMAIN
 
+PLACEHOLDERS = {"url_example": "https://repas.mondomaine.fr, http://192.168.1.10:8000"}
+
 USER_SCHEMA = vol.Schema(
     {
         vol.Required(CONF_URL): selector.TextSelector(selector.TextSelectorConfig(type=selector.TextSelectorType.URL)),
@@ -71,7 +73,8 @@ class MealPlannerConfigFlow(ConfigFlow, domain=DOMAIN):
                     data={**user_input, CONF_URL: url},
                 )
         return self.async_show_form(
-            step_id="user", data_schema=self.add_suggested_values_to_schema(USER_SCHEMA, user_input), errors=errors
+            step_id="user", data_schema=self.add_suggested_values_to_schema(USER_SCHEMA, user_input), errors=errors,
+            description_placeholders=PLACEHOLDERS,
         )
 
     async def async_step_reconfigure(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
@@ -89,7 +92,8 @@ class MealPlannerConfigFlow(ConfigFlow, domain=DOMAIN):
                 )
         suggested = user_input or {k: v for k, v in entry.data.items() if k != CONF_PASSWORD}
         return self.async_show_form(
-            step_id="reconfigure", data_schema=self.add_suggested_values_to_schema(USER_SCHEMA, suggested), errors=errors
+            step_id="reconfigure", data_schema=self.add_suggested_values_to_schema(USER_SCHEMA, suggested), errors=errors,
+            description_placeholders=PLACEHOLDERS,
         )
 
     async def async_step_reauth(self, entry_data: Mapping[str, Any]) -> ConfigFlowResult:
