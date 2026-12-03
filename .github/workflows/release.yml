@@ -1,9 +1,13 @@
 name: Release
 
+# Crée la release vX.Y.Z (et son tag) quand la version de manifest.json change sur main.
 on:
   push:
-    tags:
-      - "v*"
+    branches: [main]
+    paths:
+      - custom_components/meal_planner/manifest.json
+      - .github/workflows/release.yml
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -13,11 +17,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Vérifier la version du manifest
-        run: |
-          version=$(python3 -c "import json; print(json.load(open('custom_components/meal_planner/manifest.json'))['version'])")
-          test "v$version" = "$GITHUB_REF_NAME" || { echo "manifest.json ($version) ne correspond pas au tag $GITHUB_REF_NAME"; exit 1; }
-      - name: Créer la release
+      - name: Créer la release si elle n'existe pas
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --generate-notes --verify-tag
+        run: |
+          version=$(python3 -c "import json; print(json.load(open('custom_components/meal_planner/manifest.json'))['version'])")
+          tag="v$version"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "La release $tag existe déjà."
+          else
+            gh release create "$tag" --target "$GITHUB_SHA" --title "$tag" --generate-notes
+          fi
